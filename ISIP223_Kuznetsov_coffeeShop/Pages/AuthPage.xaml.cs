@@ -1,36 +1,37 @@
-﻿using ISIP223_Kuznetsov_coffeeShop.Pages;
-using System;
-using System.Collections.Generic;
+using ISIP223_Kuznetsov_coffeeShop.Helpers;
+using ISIP223_Kuznetsov_coffeeShop.Pages;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace ISIP223_Kuznetsov_coffeeShop
 {
-
+    /// <summary>
+    /// Страница авторизации с хэшированием пароля,
+    /// защитой от подбора (капча после 3 неудачных попыток)
+    /// и разграничением по 3 ролям: Admin, Manager, User.
+    /// Дополнительно предусмотрен гостевой режим (просмотр каталога без входа).
+    /// </summary>
     public partial class AuthPage : Page
     {
+        private const int MaxFailedAttempts = 3;
         private int failedAttempts = 0;
+
         public AuthPage()
         {
             InitializeComponent();
+            Loaded += AuthPage_Loaded;
         }
 
-        public static string GetHash(string password)
+        /// <summary>
+        /// При показе страницы входа очищаем журнал навигации,
+        /// чтобы кнопкой «Назад» нельзя было вернуться в аккаунт после выхода.
+        /// </summary>
+        private void AuthPage_Loaded(object sender, RoutedEventArgs e)
         {
-            using (var hash = SHA1.Create())
+            while (NavigationService != null && NavigationService.CanGoBack)
             {
-                return string.Concat(hash.ComputeHash(Encoding.UTF8.GetBytes(password)).Select(x => x.ToString("X2")));
+                NavigationService.RemoveBackEntry();
             }
         }
 
@@ -38,27 +39,23 @@ namespace ISIP223_Kuznetsov_coffeeShop
         {
             if (string.IsNullOrEmpty(TextBoxLogin.Text) || string.IsNullOrEmpty(PasswordBox.Password))
             {
-                MessageBox.Show("Заполните логин и пароль!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageHelper.Warning("Заполните логин и пароль!");
                 return;
             }
 
+            string hashedPassword = SecurityHelper.GetHash(PasswordBox.Password);
 
-            string hashedPassword = GetHash(PasswordBox.Password);
-
-            using (var db = new DB_Kuznetsov_coffeeShopEntities())
+            using (var db = DbHelper.GetContext())
             {
-
-                var user = db.Users.FirstOrDefault(u => u.Login == TextBoxLogin.Text && u.Password == hashedPassword);
-
+                var user = db.Users.FirstOrDefault(u => u.Login == TextBoxLogin.Text
+                                                     && u.Password == hashedPassword);
 
                 if (user == null)
                 {
                     failedAttempts++;
+                    MessageHelper.Error($"Пользователь с такими данными не найден!\nНеудачных попыток: {failedAttempts}");
 
-                    MessageBox.Show($"Пользователь с такими данными не найден!\nНеудачных попыток: {failedAttempts}",
-                                    "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
-
-                    if (failedAttempts >= 3)
+                    if (failedAttempts >= MaxFailedAttempts)
                     {
                         CaptchaSwitch(true);
                         CaptchaChange();
@@ -66,56 +63,51 @@ namespace ISIP223_Kuznetsov_coffeeShop
                     return;
                 }
 
-                MessageBox.Show($"Добро пожаловать, {user.FIO}!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-
+                MessageHelper.Info($"Добро пожаловать, {user.FullName}!");
                 failedAttempts = 0;
 
-
-                if (user.Role_Id == 1)
+                // Разграничение по ролям: 1 — Admin, 2 — Manager, 3 — User
+                switch (user.RoleId)
                 {
-
-                    NavigationService.Navigate(new AdminPage());
-                }
-                else
-                {
-                    NavigationService.Navigate(new UserPage(user));
+                    case 1:
+                        NavigationService.Navigate(new AdminPage(user));
+                        break;
+                    case 2:
+                        NavigationService.Navigate(new ManagerPage(user));
+                        break;
+                    default:
+                        NavigationService.Navigate(new UserPage(user));
+                        break;
                 }
             }
         }
-
 
         private void ButtonReg_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new RegPage());
         }
 
-        private void ButtonChangePassword_Click(object sender, RoutedEventArgs e)
+        /// <summary>Гостевой режим: каталог в режиме «только чтение», без учётной записи.</summary>
+        private void ButtonGuest_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new ChangePassPage());
+            NavigationService.Navigate(new UserPage(null));
         }
 
+        /// <summary>Генерация и вывод новой капчи.</summary>
         private void CaptchaChange()
         {
-            string allowchar = "A,B,C,D,E,F,G,H,K,M,N,P,R,S,T,U,V,W,X,Y,Z,2,3,4,5,6,7,8,9";
-            string[] ar = allowchar.Split(',');
-            string pwd = "";
-            Random r = new Random();
-            for (int i = 0; i < 5; i++)
-            {
-                pwd += ar[r.Next(0, ar.Length)];
-            }
-            captcha.Text = pwd;
+            captcha.Text = SecurityHelper.GenerateCaptcha();
         }
 
+        /// <summary>Показать/скрыть капчу и заблокировать поля входа.</summary>
         private void CaptchaSwitch(bool showCaptcha)
         {
-            // блок/анлок полей ввода
             TextBoxLogin.IsEnabled = !showCaptcha;
             PasswordBox.IsEnabled = !showCaptcha;
             ButtonEnter.IsEnabled = !showCaptcha;
             ButtonReg.IsEnabled = !showCaptcha;
-            ButtonChangePassword.IsEnabled = !showCaptcha;
-            // показать или скрыть капчу
+            ButtonGuest.IsEnabled = !showCaptcha;
+
             var captchaVisibility = showCaptcha ? Visibility.Visible : Visibility.Collapsed;
             labelCaptcha.Visibility = captchaVisibility;
             captcha.Visibility = captchaVisibility;
@@ -127,15 +119,15 @@ namespace ISIP223_Kuznetsov_coffeeShop
         {
             if (captchaInput.Text != captcha.Text)
             {
-                MessageBox.Show("Неверно введена капча!");
-                CaptchaChange(); 
+                MessageHelper.Error("Неверно введена капча!");
+                CaptchaChange();
                 captchaInput.Clear();
             }
             else
             {
-                MessageBox.Show("Капча введена успешно. Можете продолжить.");
-                CaptchaSwitch(false); 
-                failedAttempts = 0;   
+                MessageHelper.Info("Капча введена успешно. Можете продолжить.");
+                CaptchaSwitch(false);
+                failedAttempts = 0;
                 captchaInput.Clear();
             }
         }

@@ -17,8 +17,13 @@ using System.Security.Cryptography;
 namespace ISIP223_Kuznetsov_coffeeShop
 {
 
+    /// <summary>
+    /// Главное окно приложения: хостит фрейм навигации,
+    /// переключает светлую/тёмную тему, показывает текущее время.
+    /// </summary>
     public partial class MainWindow : Window
     {
+        /// <summary>Признак активной тёмной темы.</summary>
         private bool isDarkTheme = false;
 
         public MainWindow()
@@ -28,6 +33,7 @@ namespace ISIP223_Kuznetsov_coffeeShop
             MainFrame.Navigated += MainFrame_Navigated;
         }
 
+        /// <summary>Показывает/прячет кнопку «Назад» в зависимости от журнала навигации.</summary>
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             if (MainFrame.CanGoBack)
@@ -40,6 +46,7 @@ namespace ISIP223_Kuznetsov_coffeeShop
             }
         }
 
+        /// <summary>Начальная страница (авторизация), восстановление темы, запуск часов.</summary>
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new AuthPage());
@@ -57,6 +64,7 @@ namespace ISIP223_Kuznetsov_coffeeShop
             timer.Start();
         }
 
+        /// <summary>Возврат на предыдущую страницу.</summary>
         private void ButtonBack_Click(object sender, RoutedEventArgs e)
         {
             if (MainFrame.CanGoBack)
@@ -65,6 +73,7 @@ namespace ISIP223_Kuznetsov_coffeeShop
             }
         }
 
+        /// <summary>Переключение темы оформления с сохранением выбора в настройках.</summary>
         private void ButtonTheme_Click(object sender, RoutedEventArgs e)
         {
             isDarkTheme = !isDarkTheme;
@@ -76,6 +85,8 @@ namespace ISIP223_Kuznetsov_coffeeShop
             Properties.Settings.Default.Save();
         }
 
+        /// <summary>Применяет словарь ресурсов темы ко всему приложению.</summary>
+        /// <param name="themeUri">Имя файла темы (LightTheme.xaml / DarkTheme.xaml).</param>
         private void ChangeTheme(string themeUri)
         {
             var uri = new Uri(themeUri, UriKind.Relative);
@@ -84,11 +95,13 @@ namespace ISIP223_Kuznetsov_coffeeShop
             Application.Current.Resources.MergedDictionaries.Add(resourceDict);
         }
 
+        /// <summary>Закрытие приложения по кнопке.</summary>
         private void ButtonExit_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
         }
 
+        /// <summary>Подтверждение выхода из приложения.</summary>
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             var result = MessageBox.Show("Вы действительно хотите выйти из приложения?",

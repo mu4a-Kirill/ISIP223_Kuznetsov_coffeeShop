@@ -1,0 +1,48 @@
+pageType: content
+elements:
+  - elementId: Рисунок 4
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: fill
+  - elementId: Текст 1
+    elementType: text
+    bounds: [50.8, 52.5, 642.5, 49.1]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 48.6px; margin-top: 10px;">Интерфейс: Смена тем</p>
+      align:
+        - left
+        - top
+      style: $text2
+  - elementId: Текстовое поле 2
+    elementType: text
+    bounds: [60.4, 417.5, 815.4, 19.4]
+    content:
+      text: |-
+        <p style="margin-left: 0px;">Переключение светлой/тёмной темы без перезапуска</p>
+      color: "#F9FAFB"
+      fontSize: 16
+      bold: false
+      italic: false
+      fontFamily: quote-cjk-patch
+      wrap: true
+  - elementId: Рисунок 4-2
+    elementType: image
+    bounds: [124.5, 129.4, 355.5, 260.3]
+    cropShape:
+      shapeName: rect
+    src: media/image-12.png
+    fit:
+      mode: fill
+  - elementId: Рисунок 6
+    elementType: image
+    bounds: [480, 129.4, 355.5, 260.3]
+    cropShape:
+      shapeName: rect
+    src: media/image-13.png
+    fit:
+      mode: fill

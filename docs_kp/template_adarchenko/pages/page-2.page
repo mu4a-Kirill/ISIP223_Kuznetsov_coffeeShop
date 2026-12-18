@@ -1,0 +1,62 @@
+pageType: content
+elements:
+  - elementId: Прямоугольник 11
+    elementType: shape
+    bounds: [671.5, 0, 288.5, 540]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#006B80"
+  - elementId: Рисунок 3
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: fill
+  - elementId: Текст 1
+    elementType: text
+    bounds: [73.2, 51.9, 413.3, 28.7]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 30px; margin-top: 10px;"> Актуальность, цель и задачи</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text1
+  - elementId: Текст 2
+    elementType: text
+    bounds: [57.7, 115.5, 491.2, 42.3]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 19px; margin-top: 10px;">Актуальность: Рост числа спортивных мероприятий требует быстрой и точной обработки данных; ручной учёт ведёт к ошибкам.</p>
+      color: $dk1
+      fontSize: 16
+      bold: false
+      italic: false
+      fontFamily: Calibri
+      lineHeightPx: 19
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top
+  - elementId: Текст 2-2
+    elementType: text
+    bounds: [67.7, 198, 491.2, 196.3]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 19px; margin-top: 10px; margin-left: 0px;">Цель: Разработка БД и WPF-приложения организации спортивных мероприятий.</p><p style="text-align: left; line-height: 19px; margin-top: 10px; margin-left: 0px;">Задачи:</p><p style="text-align: left; line-height: 19px; margin-top: 10px; margin-left: 0px;">Анализ предметной области.</p><p style="text-align: left; line-height: 19px; margin-top: 10px; margin-left: 0px;">Проектирование БД (18 таблиц).</p><p style="text-align: left; line-height: 19px; margin-top: 10px; margin-left: 0px;">Разработка интерфейса на C#/WPF.</p><p style="text-align: left; line-height: 19px; margin-top: 10px; margin-left: 0px;">Тестирование.</p>
+      color: $dk1
+      fontSize: 16
+      bold: false
+      italic: false
+      fontFamily: Calibri
+      lineHeightPx: 19
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top

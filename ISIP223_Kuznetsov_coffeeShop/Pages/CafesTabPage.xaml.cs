@@ -15,6 +15,9 @@ using System.Windows.Shapes;
 
 namespace ISIP223_Kuznetsov_coffeeShop.Pages
 {
+    /// <summary>
+    /// Список кофеен сети (администратор): просмотр и CRUD.
+    /// </summary>
     public partial class CafesTabPage : Page
     {
         public CafesTabPage()
@@ -24,6 +27,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
             this.IsVisibleChanged += (s, e) => { if ((bool)e.NewValue) LoadData(); };
         }
 
+        /// <summary>Загрузка/обновление списка кофеен из базы.</summary>
         private void LoadData()
         {
             using (var db = new DB_Kuznetsov_coffeeShopEntities())
@@ -32,17 +36,20 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
             }
         }
 
+        /// <summary>Переход к созданию новой кофейни.</summary>
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new AddEditCafePage(null));
         }
 
+        /// <summary>Переход к редактированию выбранной кофейни.</summary>
         private void BtnEdit_Click(object sender, RoutedEventArgs e)
         {
             var cafe = (sender as Button).DataContext as Cafes;
             NavigationService.Navigate(new AddEditCafePage(cafe));
         }
 
+        /// <summary>Удаление выбранных кофеен с подтверждением (каскадно удаляет связанные данные).</summary>
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
             var cafesToDelete = DataGridCafes.SelectedItems.Cast<Cafes>().ToList();
@@ -59,7 +66,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
                 {
                     foreach (var c in cafesToDelete)
                     {
-                        var cafeInDb = db.Cafes.Find(c.Cafe_Id);
+                        var cafeInDb = db.Cafes.Find(c.CafeId);
                         if (cafeInDb != null) db.Cafes.Remove(cafeInDb);
                     }
                     db.SaveChanges();

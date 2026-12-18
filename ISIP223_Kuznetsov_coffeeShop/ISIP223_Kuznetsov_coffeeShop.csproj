@@ -76,8 +76,53 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Cafes.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Categories.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CoffeeShopModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CoffeeShopModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CoffeeShopModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CoffeeShopModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CoffeeShopModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Employees.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\DbHelper.cs" />
+    <Compile Include="Helpers\MessageHelper.cs" />
+    <Compile Include="Helpers\SecurityHelper.cs" />
+    <Compile Include="OrderItems.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Orders.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OrderStatuses.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Pages\AddEditCafePage.xaml.cs">
       <DependentUpon>AddEditCafePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AddEditEmployeePage.xaml.cs">
+      <DependentUpon>AddEditEmployeePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AddEditSupplierPage.xaml.cs">
+      <DependentUpon>AddEditSupplierPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AddEditSupplyPage.xaml.cs">
+      <DependentUpon>AddEditSupplyPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\AddEditOrderPage.xaml.cs">
       <DependentUpon>AddEditOrderPage.xaml</DependentUpon>
@@ -94,26 +139,42 @@
     <Compile Include="Pages\AuthPage.xaml.cs">
       <DependentUpon>AuthPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Cafes.cs">
-      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CoffeeShopModel.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Orders.cs">
-      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="Pages\CafesTabPage.xaml.cs">
       <DependentUpon>CafesTabPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages\ChangePassPage.xaml.cs">
-      <DependentUpon>ChangePassPage.xaml</DependentUpon>
+    <Compile Include="Pages\ProfilePage.xaml.cs">
+      <DependentUpon>ProfilePage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\DiagrammPage.xaml.cs">
       <DependentUpon>DiagrammPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\EmployeesTabPage.xaml.cs">
+      <DependentUpon>EmployeesTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ReferencesPage.xaml.cs">
+      <DependentUpon>ReferencesPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SuppliersTabPage.xaml.cs">
+      <DependentUpon>SuppliersTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SuppliesTabPage.xaml.cs">
+      <DependentUpon>SuppliesTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManagerPage.xaml.cs">
+      <DependentUpon>ManagerPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\OrderDialog.xaml.cs">
+      <DependentUpon>OrderDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Positions.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Products.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProductsExtension.cs" />
+    <Compile Include="OrdersExtension.cs" />
+    <Compile Include="EntityDisplay.cs" />
     <Compile Include="Pages\MyOrdersPage.xaml.cs">
       <DependentUpon>MyOrdersPage.xaml</DependentUpon>
     </Compile>
@@ -132,25 +193,50 @@
     <Compile Include="Pages\UsersTabPage.xaml.cs">
       <DependentUpon>UsersTabPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Products.cs">
+    <Compile Include="Suppliers.cs">
       <DependentUpon>CoffeeShopModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sp_helpdiagramdefinition_Result.cs">
-      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="sp_helpdiagrams_Result.cs">
+    <Compile Include="Supplies.cs">
       <DependentUpon>CoffeeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="sysdiagrams.cs">
       <DependentUpon>CoffeeShopModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="UserRoles.cs">
+      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Users.cs">
       <DependentUpon>CoffeeShopModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="User_Roles.cs">
-      <DependentUpon>CoffeeShopModel.tt</DependentUpon>
-    </Compile>
     <Page Include="Pages\AddEditCafePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\AddEditEmployeePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\AddEditSupplierPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\AddEditSupplyPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\EmployeesTabPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ReferencesPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\SuppliersTabPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\SuppliesTabPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -174,11 +260,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\ChangePassPage.xaml">
+    <Page Include="Pages\ProfilePage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\DiagrammPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ManagerPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\OrderDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -226,16 +320,6 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="CoffeeShopModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>CoffeeShopModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CoffeeShopModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>CoffeeShopModel.edmx</DependentUpon>
-    </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -272,6 +356,7 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <Resource Include="res\Open Sans.ttf" />
+    <Resource Include="res\products\*.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -281,18 +366,6 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="CoffeeShopModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>CoffeeShopModel.edmx</DependentUpon>
-      <LastGenOutput>CoffeeShopModel.Context.cs</LastGenOutput>
-    </Content>
-    <Content Include="CoffeeShopModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>CoffeeShopModel.edmx</DependentUpon>
-      <LastGenOutput>CoffeeShopModel.cs</LastGenOutput>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <COMReference Include="Microsoft.Office.Core">
@@ -331,6 +404,18 @@
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="CoffeeShopModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CoffeeShopModel.edmx</DependentUpon>
+      <LastGenOutput>CoffeeShopModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="CoffeeShopModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CoffeeShopModel.edmx</DependentUpon>
+      <LastGenOutput>CoffeeShopModel.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -1,0 +1,41 @@
+pageType: content
+elements:
+  - elementId: panel
+    elementType: shape
+    bounds: [671.5, 0, 288.5, 540]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 560, 32]
+    content:
+      style: $text1
+      text: Актуальность, цель и задачи
+      align: [left, top]
+  - elementId: body1
+    elementType: text
+    bounds: [57.7, 115.5, 580, 70]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left">Актуальность: учёт ассортимента, остатков, заказов, поставок и персонала сети кофеен вручную приводит к ошибкам, дублированию и потере истории продаж. Требуется единая информационная система.</p>
+      align: [left, top]
+  - elementId: body2
+    elementType: text
+    bounds: [67.7, 205, 570, 300]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left">Цель: разработка реляционной БД и WPF-приложения для управления сетью кофеен.</p>
+        <p style="text-align:left">Задачи:</p>
+        <p style="text-align:left">– анализ предметной области и ролей пользователей;</p>
+        <p style="text-align:left">– проектирование БД (12 таблиц, нормализация до 3НФ);</p>
+        <p style="text-align:left">– разработка интерфейса на C#/WPF;</p>
+        <p style="text-align:left">– заказы, справочники, отчётность и экспорт;</p>
+        <p style="text-align:left">– функциональное тестирование.</p>
+      align: [left, top]

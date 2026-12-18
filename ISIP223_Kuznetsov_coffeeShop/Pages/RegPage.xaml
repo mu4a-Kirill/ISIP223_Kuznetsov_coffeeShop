@@ -32,7 +32,7 @@
 
                 <Label Content="ФИО" Margin="0,10,0,0"/>
                 <Grid>
-                    <TextBox x:Name="TbFIO" ToolTip="Введите ваше ФИО" TextChanged="TbFIO_TextChanged"/>
+                    <TextBox x:Name="TbFullName" ToolTip="Введите ваше ФИО" TextChanged="TbFullName_TextChanged"/>
                     <Label x:Name="LblFioHint" Content="Иванов Иван Иванович" Foreground="Gray" Margin="5,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                 </Grid>
 

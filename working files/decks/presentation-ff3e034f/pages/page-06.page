@@ -1,0 +1,61 @@
+pageType: content
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo-teal.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 640, 32]
+    content:
+      style: $text1
+      text: "Интерфейс: авторизация и гостевой режим"
+      align: [left, top]
+  - elementId: body
+    elementType: text
+    bounds: [57.7, 105, 850, 95]
+    content:
+      style: $body
+      fontSize: 15
+      lineHeightPx: 21
+      marginTop: 6
+      text: |-
+        <p style="text-align:left">– Авторизация и регистрация; после трёх неудачных попыток входа требуется капча.</p>
+        <p style="text-align:left">– Пароли хранятся в виде хешей SHA-1, в открытом виде не сохраняются.</p>
+        <p style="text-align:left">– Гость просматривает каталог без оформления заказа и доступа к личному кабинету.</p>
+      align: [left, top]
+  - elementId: auth-caption
+    elementType: text
+    bounds: [57.7, 213, 280, 22]
+    content:
+      text: Авторизация и вход без учётной записи
+      color: $dk1
+      fontSize: 14
+      fontFamily: Calibri
+      bold: true
+      align: [center, middle]
+  - elementId: guest-caption
+    elementType: text
+    bounds: [370, 213, 530, 22]
+    content:
+      text: Каталог в гостевом режиме
+      color: $dk1
+      fontSize: 14
+      fontFamily: Calibri
+      bold: true
+      align: [center, middle]
+  - elementId: auth-image
+    elementType: image
+    bounds: [57.7, 240, 280, 240]
+    src: media/slide6-auth-crop.png
+    fit: {mode: contain}
+    border: {style: solid, width: 1, color: "$accent3"}
+    shadow: {blur: 6, color: "#00000022", offset: [0, 3]}
+  - elementId: guest-image
+    elementType: image
+    bounds: [370, 240, 530, 281]
+    src: media/slide6-guest.png
+    fit: {mode: contain}
+    border: {style: solid, width: 1, color: "$accent3"}
+    shadow: {blur: 6, color: "#00000022", offset: [0, 3]}

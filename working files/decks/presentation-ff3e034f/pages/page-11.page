@@ -1,0 +1,36 @@
+pageType: content
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo-teal.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 640, 32]
+    content:
+      style: $text1
+      text: Тестирование и заключение
+      align: [left, top]
+  - elementId: body
+    elementType: text
+    bounds: [57.7, 110, 860, 240]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Функциональное тестирование – 11 сценариев, все успешно:</strong></p>
+        <p style="text-align:left">– неверный пароль: вход отклонён, после трёх попыток – капча;</p>
+        <p style="text-align:left">– регистрация с существующим логином: дубликат отклонён;</p>
+        <p style="text-align:left">– заказ сверх остатка: операция отклонена с сообщением;</p>
+        <p style="text-align:left">– закрытые заказы: изменение и удаление запрещены;</p>
+        <p style="text-align:left">– удаление собственной учётной записи администратором: запрещено.</p>
+      align: [left, top]
+  - elementId: conclusion
+    elementType: text
+    bounds: [57.7, 360, 860, 160]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Вывод:</strong> цель достигнута – разработаны БД (12 таблиц, 3НФ) и WPF-приложение с ролями, заказами, CRUD и отчётностью; задачи выполнены в полном объёме.</p>
+        <p style="text-align:left"><strong>Развитие:</strong> заказ гостем с выдачей в кофейне, уведомления о низких остатках, учёт смен, хеширование паролей с солью.</p>
+      align: [left, top]

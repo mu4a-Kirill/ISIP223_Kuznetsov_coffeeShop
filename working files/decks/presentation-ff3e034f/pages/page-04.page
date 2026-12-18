@@ -1,0 +1,40 @@
+pageType: content
+elements:
+  - elementId: panel
+    elementType: shape
+    bounds: [671.5, 0, 288.5, 540]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 560, 32]
+    content:
+      style: $text1
+      text: Предметная область и роли
+      align: [left, top]
+  - elementId: body1
+    elementType: text
+    bounds: [57.7, 110, 590, 120]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Сущности:</strong> кофейня, сотрудник, должность, товар, категория, поставщик, поставка, заказ, позиция заказа, пользователь, роль, статус заказа.</p>
+        <p style="text-align:left"><strong>Процесс:</strong> корзина → проверка остатков → заказ «Новый» → «В работе» → «Завершен» / «Отменен» (возврат остатков).</p>
+      align: [left, top]
+  - elementId: body2
+    elementType: text
+    bounds: [67.7, 250, 580, 250]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Роли:</strong></p>
+        <p style="text-align:left">– Гость: просмотр каталога без авторизации;</p>
+        <p style="text-align:left">– Сотрудник (User): оформление заказов, статусы своих заказов, личный кабинет;</p>
+        <p style="text-align:left">– Менеджер (Manager): контроль заказов сети, ведение поставок;</p>
+        <p style="text-align:left">– Администратор (Admin): все справочники, пользователи, отчёты.</p>
+      align: [left, top]

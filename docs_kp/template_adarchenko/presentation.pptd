@@ -1,0 +1,46 @@
+version: v2
+title: Презентация PowerPoint
+theme:
+  colors:
+    dk1: "#083542"
+    lt1: "#FFFFFF"
+    dk2: "#44546A"
+    lt2: "#BFBFBF"
+    accent1: "#246568"
+    accent2: "#016A80"
+    accent3: "#0098AE"
+    accent4: "#0098AE"
+    accent5: "#5B9BD5"
+    accent6: "#D70E16"
+    hlink: "#345BA8"
+    folHlink: "#954F72"
+  textStyles:
+    text1:
+      color: $dk1
+      fontSize: 22
+      fontFamily: Calibri Light
+      bold: true
+      italic: false
+      lineHeightPx: 30
+      marginTop: 10
+    text2:
+      color: $lt1
+      fontSize: 43
+      fontFamily: Calibri Light
+      bold: true
+      italic: false
+      lineHeightPx: 48.6
+      marginTop: 10
+size: [960, 540]
+pages:
+  - pages/page-1.page
+  - pages/page-2.page
+  - pages/page-3.page
+  - pages/page-4.page
+  - pages/page-5.page
+  - pages/page-6.page
+  - pages/page-7.page
+  - pages/page-8.page
+  - pages/page-9.page
+  - pages/page-10.page
+  - pages/page-11.page

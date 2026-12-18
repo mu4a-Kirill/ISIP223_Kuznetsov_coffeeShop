@@ -1,0 +1,42 @@
+pageType: content
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo-teal.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 640, 32]
+    content:
+      style: $text1
+      text: Инструментальные средства и архитектура
+      align: [left, top]
+  - elementId: left
+    elementType: text
+    bounds: [57.7, 115.5, 440, 380]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Технологии</strong></p>
+        <p style="text-align:left">– СУБД: Microsoft SQL Server, SSMS;</p>
+        <p style="text-align:left">– язык: C# (.NET Framework 4.7.2);</p>
+        <p style="text-align:left">– интерфейс: WPF, разметка XAML;</p>
+        <p style="text-align:left">– среда: Microsoft Visual Studio;</p>
+        <p style="text-align:left">– доступ к данным: Entity Framework 6 (EDMX, Database First);</p>
+        <p style="text-align:left">– отчёты: Microsoft Office Interop (Word, Excel, PDF);</p>
+        <p style="text-align:left">– диаграммы: DataVisualization.Charting.</p>
+      align: [left, top]
+  - elementId: right
+    elementType: text
+    bounds: [520, 115.5, 400, 380]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Структура приложения</strong></p>
+        <p style="text-align:left">– Pages: страницы авторизации, витрины, заказов, справочников, отчётов;</p>
+        <p style="text-align:left">– Helpers: DbHelper, SecurityHelper, MessageHelper;</p>
+        <p style="text-align:left">– res: изображения товаров;</p>
+        <p style="text-align:left">– LightTheme.xaml / DarkTheme.xaml: темы оформления;</p>
+        <p style="text-align:left">– db/schema.sql: скрипт создания БД.</p>
+      align: [left, top]

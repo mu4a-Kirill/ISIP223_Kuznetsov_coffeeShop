@@ -18,6 +18,10 @@
             <TextBlock Text="Поиск по названию:" VerticalAlignment="Center"/>
             <TextBox x:Name="TbSearch" Width="150" Margin="10,0,0,0" TextChanged="TbSearch_TextChanged" ToolTip="Введите название товара"/>
 
+            <TextBlock Text="Категория:" Margin="20,0,0,0" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbCategory" Width="150" Margin="10,0,0,0" DisplayMemberPath="Name"
+                      SelectionChanged="CmbCategory_SelectionChanged" ToolTip="Фильтр по категории"/>
+
             <TextBlock Text="Сортировка по цене:" Margin="20,0,0,0" VerticalAlignment="Center"/>
             <ComboBox x:Name="CmbSort" Width="150" Margin="10,0,0,0" SelectionChanged="CmbSort_SelectionChanged" SelectedIndex="0">
                 <ComboBoxItem Content="По возрастанию"/>
@@ -26,6 +30,9 @@
 
             <CheckBox x:Name="CbInStock" Content="Только в наличии" Margin="20,0,0,0" VerticalAlignment="Center" Checked="CbInStock_Checked" Unchecked="CbInStock_Unchecked"/>
             <Button x:Name="BtnMyOrders" Content="Мои заказы" Margin="20,0,0,0" Click="BtnMyOrders_Click" Width="120"/>
+            <Button x:Name="BtnProfile" Content="Личный кабинет" Margin="20,0,0,0" Click="BtnProfile_Click" Width="140"/>
+            <Button x:Name="BtnToAuth" Content="Войти в аккаунт" Margin="20,0,0,0" Click="BtnToAuth_Click" Width="140" Visibility="Collapsed"
+                    ToolTip="Вернуться на страницу авторизации"/>
             <Button x:Name="BtnClear" Content="Сбросить фильтры" Margin="20,0,0,0" Click="BtnClear_Click" Width="140"/>
         </WrapPanel>
 
@@ -41,11 +48,15 @@
                 <DataTemplate>
                     <Border BorderBrush="{DynamicResource PrimaryColor}" BorderThickness="2" CornerRadius="10" Margin="10" Padding="15" Width="200" Background="{DynamicResource BackgroundColor}">
                         <StackPanel>
-                            <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                            <Image Source="{Binding PhotoPath}" Height="110" Stretch="UniformToFill" Margin="0,0,0,8"/>
+                            <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Categories.Name}" FontSize="12" Foreground="Gray" TextAlignment="Center" Margin="0,0,0,10"/>
 
                             <TextBlock Text="{Binding Cost, StringFormat={}{0:N2} руб.}" FontSize="16" Foreground="{DynamicResource PrimaryColor}" TextAlignment="Center" FontWeight="Bold"/>
 
                             <TextBlock Text="{Binding StockQuantity, StringFormat=В наличии: {0} шт.}" FontSize="12" TextAlignment="Center" Margin="0,10,0,0" Foreground="Gray"/>
+
+                            <Button Content="Заказать" Click="BtnOrder_Click" Loaded="BtnOrder_Loaded" Margin="0,10,0,0"/>
                         </StackPanel>
                     </Border>
                 </DataTemplate>

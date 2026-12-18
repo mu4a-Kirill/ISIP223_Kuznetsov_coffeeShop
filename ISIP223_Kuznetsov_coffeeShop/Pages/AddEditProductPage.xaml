@@ -14,6 +14,10 @@
             <Label Content="Название товара"/>
             <TextBox x:Name="TbName" ToolTip="Введите название"/>
 
+            <Label Content="Категория"/>
+            <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="CategoryId"
+                      Height="30" VerticalContentAlignment="Center" ToolTip="Выберите категорию товара"/>
+
             <Label Content="Цена (руб.)"/>
             <TextBox x:Name="TbCost" ToolTip="Введите цену, например 150.50"/>
 

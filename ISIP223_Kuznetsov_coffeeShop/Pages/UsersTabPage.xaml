@@ -16,10 +16,10 @@
 
         <DataGrid x:Name="DataGridUsers" Grid.Row="0" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding User_Id}" Width="50"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding UserId}" Width="50"/>
                 <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="150"/>
-                <DataGridTextColumn Header="ФИО" Binding="{Binding FIO}" Width="*"/>
-                <DataGridTextColumn Header="Роль" Binding="{Binding User_Roles.Role_Name}" Width="120"/>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="Роль" Binding="{Binding UserRoles.RoleName}" Width="120"/>
 
                 <DataGridTemplateColumn Width="130">
                     <DataGridTemplateColumn.CellTemplate>

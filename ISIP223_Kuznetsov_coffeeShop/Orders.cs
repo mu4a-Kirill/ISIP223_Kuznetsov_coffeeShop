@@ -14,16 +14,22 @@ namespace ISIP223_Kuznetsov_coffeeShop
     
     public partial class Orders
     {
-        public int Order_Id { get; set; }
-        public int Cafe_Id { get; set; }
-        public int User_Id { get; set; }
-        public int Product_Id { get; set; }
-        public int Quantity { get; set; }
-        public System.DateTime Order_Date { get; set; }
-        public string Status { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Orders()
+        {
+            this.OrderItems = new HashSet<OrderItems>();
+        }
+    
+        public int OrderId { get; set; }
+        public int CafeId { get; set; }
+        public int UserId { get; set; }
+        public System.DateTime OrderDate { get; set; }
+        public int StatusId { get; set; }
     
         public virtual Cafes Cafes { get; set; }
-        public virtual Products Products { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<OrderItems> OrderItems { get; set; }
+        public virtual OrderStatuses OrderStatuses { get; set; }
         public virtual Users Users { get; set; }
     }
 }

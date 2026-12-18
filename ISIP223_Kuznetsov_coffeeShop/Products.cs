@@ -17,15 +17,21 @@ namespace ISIP223_Kuznetsov_coffeeShop
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Products()
         {
-            this.Orders = new HashSet<Orders>();
+            this.OrderItems = new HashSet<OrderItems>();
+            this.Supplies = new HashSet<Supplies>();
         }
     
-        public int Product_Id { get; set; }
+        public int ProductId { get; set; }
         public string Name { get; set; }
         public decimal Cost { get; set; }
         public int StockQuantity { get; set; }
+        public int CategoryId { get; set; }
+        public string Photo { get; set; }
     
+        public virtual Categories Categories { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Orders> Orders { get; set; }
+        public virtual ICollection<OrderItems> OrderItems { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Supplies> Supplies { get; set; }
     }
 }

@@ -22,7 +22,8 @@
 
             <Button x:Name="ButtonEnter" Content="Войти" Click="ButtonEnter_Click" Margin="0,20,0,10" Width="200" HorizontalAlignment="Center"/>
             <Button x:Name="ButtonReg" Content="Регистрация" Click="ButtonReg_Click" Margin="0,0,0,10" Width="200" HorizontalAlignment="Center"/>
-            <Button x:Name="ButtonChangePassword" Content="Сменить пароль" Click="ButtonChangePassword_Click" Width="200" HorizontalAlignment="Center"/>
+            <Button x:Name="ButtonGuest" Content="Продолжить как гость" Click="ButtonGuest_Click" Margin="0,0,0,10" Width="200" HorizontalAlignment="Center"
+                    ToolTip="Просмотр каталога без авторизации"/>
 
             <Label x:Name="labelCaptcha" Content="Введите код с картинки:" Visibility="Collapsed" Margin="0,15,0,5"/>
             <TextBox x:Name="captcha" IsReadOnly="True" FontWeight="Bold" FontStyle="Italic" FontSize="18" TextAlignment="Center" Visibility="Collapsed" Background="#eee" Foreground="Black"/>

@@ -1,0 +1,80 @@
+pageType: content
+elements:
+  - elementId: Прямая соединительная линия 19
+    elementType: shape
+    bounds: [770.1, 40.4, 0, 42.5]
+    shapeName: straightConnector1
+  - elementId: Рисунок 1
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: fill
+  - elementId: Текст 1
+    elementType: text
+    bounds: [59.5, 193.8, 703.4, 168.7]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 48.6px; margin-top: 10px;">Проектирование и разработка базы</p><p style="text-align: left; line-height: 48.6px; margin-top: 10px;">данных для сервиса организации</p><p style="text-align: left; line-height: 48.6px; margin-top: 10px;">спортивных мероприятий</p>
+      color: $lt1
+      fontSize: 43
+      bold: true
+      italic: false
+      fontFamily: Movie Filmstrip, Movie Filmstrip
+      lineHeightPx: 48.6
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top
+  - elementId: Текст 2
+    elementType: text
+    bounds: [59.5, 388.6, 542.4, 45.1]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 0.9; margin-top: 10px;">Исполнители: Е.М. Адарченко (группа 4ИСИП-223)</p><p style="text-align: left; line-height: 0.9; margin-top: 10px;">Руководитель: Л.Д. Мальков</p>
+      color: $lt1
+      fontSize: 16
+      bold: false
+      italic: false
+      fontFamily: Arial, Open Sans
+      lineHeight: 0.9
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top
+  - elementId: Текст 3
+    elementType: text
+    bounds: [59.5, 53.6, 558.2, 80]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 0.9; margin-top: 10px;">Федеральное государственное образовательное бюджетное учреждение высшего образования</p><p style="text-align: left; line-height: 0.9; margin-top: 10px;">«Финансовый университет при Правительстве Российской Федерации» Колледж информатики и программирования</p>
+      color: $lt1
+      fontSize: 16
+      bold: false
+      italic: false
+      fontFamily: Arial, Open Sans
+      lineHeight: 0.9
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top
+  - elementId: Дата 17
+    elementType: text
+    bounds: [59.5, 481.8, 115.9, 21.9]
+    content:
+      text: |-
+        <p style="text-align: left;">Москва, 2026</p>
+      color: $lt1
+      fontSize: 18
+      bold: false
+      italic: false
+      fontFamily: Arial, Open Sans
+      wrap: true
+      align:
+        - left
+        - top

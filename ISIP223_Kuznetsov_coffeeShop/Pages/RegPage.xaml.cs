@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ISIP223_Kuznetsov_coffeeShop.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,6 +16,11 @@ using System.Windows.Shapes;
 
 namespace ISIP223_Kuznetsov_coffeeShop.Pages
 {
+    /// <summary>
+    /// Регистрация нового пользователя (только роль User).
+    /// Пароль: минимум 6 символов, английская раскладка, хотя бы одна цифра;
+    /// в базе хранится SHA1-хэш. Подсказки полей скрываются при вводе.
+    /// </summary>
     public partial class RegPage : Page
     {
         public RegPage()
@@ -22,34 +28,40 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
             InitializeComponent();
         }
 
+        /// <summary>Скрывает подсказку логина при вводе текста.</summary>
         private void TbLogin_TextChanged(object sender, TextChangedEventArgs e)
         {
             LblLoginHint.Visibility = string.IsNullOrEmpty(TbLogin.Text) ? Visibility.Visible : Visibility.Hidden;
         }
 
-        private void TbFIO_TextChanged(object sender, TextChangedEventArgs e)
+        /// <summary>Скрывает подсказку ФИО при вводе текста.</summary>
+        private void TbFullName_TextChanged(object sender, TextChangedEventArgs e)
         {
-            LblFioHint.Visibility = string.IsNullOrEmpty(TbFIO.Text) ? Visibility.Visible : Visibility.Hidden;
+            LblFioHint.Visibility = string.IsNullOrEmpty(TbFullName.Text) ? Visibility.Visible : Visibility.Hidden;
         }
 
+        /// <summary>Скрывает подсказку пароля при вводе.</summary>
         private void PbPassword_PasswordChanged(object sender, RoutedEventArgs e)
         {
             LblPassHint.Visibility = string.IsNullOrEmpty(PbPassword.Password) ? Visibility.Visible : Visibility.Hidden;
         }
 
+        /// <summary>Скрывает подсказку подтверждения пароля при вводе.</summary>
         private void PbPasswordConfirm_PasswordChanged(object sender, RoutedEventArgs e)
         {
             LblPassConfirmHint.Visibility = string.IsNullOrEmpty(PbPasswordConfirm.Password) ? Visibility.Visible : Visibility.Hidden;
         }
 
+        /// <summary>Возврат на страницу авторизации.</summary>
         private void BtnBackToAuth_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.GoBack();
         }
+        /// <summary>Валидация полей и создание учётной записи с ролью User.</summary>
         private void BtnRegister_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(TbLogin.Text) ||
-                string.IsNullOrWhiteSpace(TbFIO.Text) ||
+                string.IsNullOrWhiteSpace(TbFullName.Text) ||
                 string.IsNullOrEmpty(PbPassword.Password) ||
                 string.IsNullOrEmpty(PbPasswordConfirm.Password))
             {
@@ -57,7 +69,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
                 return;
             }
 
-            using (var db = new DB_Kuznetsov_coffeeShopEntities())
+            using (var db = DbHelper.GetContext())
             {
                 var existingUser = db.Users.FirstOrDefault(u => u.Login == TbLogin.Text);
                 if (existingUser != null)
@@ -105,16 +117,17 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
 
             try
             {
-                using (var db = new DB_Kuznetsov_coffeeShopEntities())
+                using (var db = DbHelper.GetContext())
                 {
-                    int selectedRoleId = 2;
+                    int selectedRoleId = 3; // новые пользователи регистрируются только с ролью User
 
                     var newUser = new Users
                     {
                         Login = TbLogin.Text,
-                        Password = AuthPage.GetHash(PbPassword.Password), 
-                        FIO = TbFIO.Text,
-                        Role_Id = selectedRoleId
+                        Password = SecurityHelper.GetHash(PbPassword.Password),
+                        FullName = TbFullName.Text,
+                        RoleId = selectedRoleId,
+                        Theme = "Light" // обязательное поле в БД, EF про БД-дефолт не знает
                     };
 
                     db.Users.Add(newUser);
@@ -124,6 +137,13 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
 
                     NavigationService.GoBack();
                 }
+            }
+            catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+            {
+                var details = string.Join("\n", ex.EntityValidationErrors
+                    .SelectMany(err => err.ValidationErrors)
+                    .Select(v => $"{v.PropertyName}: {v.ErrorMessage}"));
+                MessageBox.Show("Ошибка валидации:\n" + details, "Ошибка");
             }
             catch (System.Exception ex)
             {

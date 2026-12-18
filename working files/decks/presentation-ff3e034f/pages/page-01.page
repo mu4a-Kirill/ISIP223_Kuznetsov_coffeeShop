@@ -1,0 +1,58 @@
+pageType: cover
+background:
+  type: solid
+  color: "$panel"
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo.png
+    fit: {mode: fill}
+  - elementId: univ
+    elementType: text
+    bounds: [59.5, 53.6, 620, 90]
+    content:
+      text: |-
+        <p style="text-align:left">Федеральное государственное образовательное бюджетное учреждение высшего образования</p>
+        <p style="text-align:left">«Финансовый университет при Правительстве Российской Федерации»</p>
+        <p style="text-align:left">Колледж информатики и программирования</p>
+      color: $lt1
+      fontSize: 15
+      fontFamily: Calibri
+      lineHeight: 1.15
+      align: [left, top]
+  - elementId: title
+    elementType: text
+    bounds: [59.5, 193.8, 760, 170]
+    content:
+      text: |-
+        <p style="text-align:left">Проектирование и разработка базы</p>
+        <p style="text-align:left">данных для системы управления</p>
+        <p style="text-align:left">сетью кофеен</p>
+      color: $lt1
+      fontSize: 40
+      bold: true
+      fontFamily: Calibri Light
+      lineHeightPx: 48.6
+      align: [left, top]
+  - elementId: author
+    elementType: text
+    bounds: [59.5, 388.6, 600, 60]
+    content:
+      text: |-
+        <p style="text-align:left">Исполнитель: К.И. Кузнецов (группа 4ИСИП-223)</p>
+        <p style="text-align:left">Руководитель: Л.Д. Мальков</p>
+      color: $lt1
+      fontSize: 16
+      fontFamily: Calibri
+      lineHeight: 1.2
+      align: [left, top]
+  - elementId: date
+    elementType: text
+    bounds: [59.5, 481.8, 200, 25]
+    content:
+      text: Москва, 2026
+      color: $lt1
+      fontSize: 18
+      fontFamily: Calibri
+      align: [left, top]

@@ -1,0 +1,314 @@
+Привет. мне нужна помощь с выполнением курсовой работы, в ходе который я должен создать оконное приложение на C# и WPF со своей локальной БД. 
+Я использую SSMS22, Visual studio community 2026.
+Моя тема - «Автоматизация управления
+для системы управления сетью кофеен»
+я немного понимаю C#, но для самостоятельно выполнения задания знаний недостаточно. 
+У меня есть методичка, по который я должен выполнить практику:
+Само задание: разработать WPF-приложение по теме с
+подключенной базой данных
+
+В процессе работы необходимо:
+1. Создать базу данных и установить связи между таблицами.
+2. Создать WPF-проект и подключить базу данных.
+3. Реализовать авторизацию и регистрацию пользователей с
+разграничением ролей (минимум 3)
+4. Реализовать проверку данных, хэширование паролей и защиту от
+многократных неверных попыток входа с использованием капчи.
+5. Разработать страницу Пользователя с возможностью просмотра,
+поиска, сортировки и фильтрации данных.
+6. Разработать страницу Администратора с возможностью просмотра,
+поиска, сортировки и фильтрации данных, а также добавления, редактирования,
+удаления данных, вывода графика / диаграммы, экспорта отчетов в .docx, .pdf,
+.xlsx.
+7. Реализовать смену пароля.
+8. Оформить интерфейс в соответствии со Словарем стилей и
+добавить возможность смены темы приложения.
+9. Разместить проект в системе контроля версий.
+
+
+Общие требования 
+Структура git-репозитория:
+ README.md – описание выполненной работы и структуры
+решения;
+ db/schema.sql – скрипт создания базы данных;
+ res/ – каталог для загрузки ресурсов приложения (иконка,
+фотографии и т.д.).
+2. Аутентификация пользователей, генерация и проверка капчи,
+хэширование паролей, вывод сообщений, контекст базы данных должны быть
+реализованы в виде отдельных методов и вызываться по мере необходимости.
+3. Оформление WPF-проекта должно соответствовать Словарю стилей
+(все кнопки должны иметь одинаковую высоту и ширину, шрифт текста должен
+быть единым во всей программе и т.д.).
+4. Смена темы приложения должна осуществляться пользователем
+нажатием на соответствующую кнопку / пункт меню. Выбранная тема должна
+сохраняться при выходе пользователя из системы.
+5. Заголовок каждой страницы приложения должен быть
+динамическим и содержать информацию о содержимом этой страницы
+(Авторизация, Регистрация и т.д.).
+
+6. Предусмотреть наличие обратной связи или блокировку
+неправильных действий пользователя.
+7. Предусмотреть наличие плейсхолдеров и всплывающих подсказок
+для пользователя.
+8. Предусмотреть наличие проверок на формат вводимых данных
+(поля должны заполняться соответствующими по смыслу значениями).
+Предусмотреть наличие масок ввода или ограничений по вводу буквенных
+(числовых) символов. Поля с числовыми значениями должны быть ограничены
+минимальными и максимальными значениями.
+9. Выход из приложения и удаление данных должны сопровождаться
+запросом подтверждения действия («Вы действительно хотите выйти?»).
+10. Удаление данных из базы данных должно быть каскадным.
+
+В методичке указаны самые простые способы по выполнению задания, но не самые быстрые. Например создание таблиц в БД происходит через встроенный конструктор, а не через запрос. А также в методичке показан только минимальный набор того что должно быть. мне надо чтобы ты помог мне выполнить работу на основе практике только с моей темой.
+Вот скрипт, там создано несколько таблиц, это была базовая БД, ее надо расширить как минимум до 10 таблиц, но без сложностей, ведь потом все таблицы нужно будет реализовать в WPF. 
+USE [master]
+GO
+/****** Объект:  Database [DB_Kuznetsov_coffeeShop]    Дата создания скрипта: 05.12.2026 0:01:42 ******/ 
+CREATE DATABASE [DB_Kuznetsov_coffeeShop]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'DB_Kuznetsov_coffeeShop', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\DB_Kuznetsov_coffeeShop.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'DB_Kuznetsov_coffeeShop_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\DB_Kuznetsov_coffeeShop_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET COMPATIBILITY_LEVEL = 160
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [DB_Kuznetsov_coffeeShop].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET  MULTI_USER 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [DB_Kuznetsov_coffeeShop]
+GO
+/****** Объект:  Table [dbo].[Cafes]    Дата создания скрипта: 05.12.2026 0:01:45 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Cafes](
+	[Cafe_Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+	[Address] [nvarchar](255) NOT NULL,
+	[Phone] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_CoffeShops] PRIMARY KEY CLUSTERED 
+(
+	[Cafe_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Orders]    Дата создания скрипта: 05.12.2026 0:01:46 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Orders](
+	[Order_Id] [int] IDENTITY(1,1) NOT NULL,
+	[Cafe_Id] [int] NOT NULL,
+	[User_Id] [int] NOT NULL,
+	[Product_Id] [int] NOT NULL,
+	[Quantity] [int] NOT NULL,
+	[Order_Date] [datetime] NOT NULL,
+	[Status] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED 
+(
+	[Order_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Products]    Дата создания скрипта: 05.12.2026 0:01:46 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[Product_Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+	[Cost] [decimal](10, 2) NOT NULL,
+	[StockQuantity] [int] NOT NULL,
+ CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
+(
+	[Product_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[User_Roles]    Дата создания скрипта: 05.12.2026 0:01:46 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[User_Roles](
+	[Role_Id] [int] IDENTITY(1,1) NOT NULL,
+	[Role_Name] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_User_Roles] PRIMARY KEY CLUSTERED 
+(
+	[Role_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Users]    Дата создания скрипта: 05.12.2026 0:01:46 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[User_Id] [int] IDENTITY(1,1) NOT NULL,
+	[Login] [nvarchar](255) NOT NULL,
+	[Password] [nvarchar](255) NOT NULL,
+	[Role_Id] [int] NOT NULL,
+	[FIO] [nvarchar](255) NOT NULL,
+	[Photo] [nvarchar](255) NULL,
+ CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
+(
+	[User_Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[Cafes] ON 
+
+INSERT [dbo].[Cafes] ([Cafe_Id], [Name], [Address], [Phone]) VALUES (3, N'Шоколадница', N'Воздвиженка', N'8-915-492-15-42')
+INSERT [dbo].[Cafes] ([Cafe_Id], [Name], [Address], [Phone]) VALUES (4, N'Кофе Хауз', N'Охотный ряд', N'8-964-577-73-42')
+INSERT [dbo].[Cafes] ([Cafe_Id], [Name], [Address], [Phone]) VALUES (5, N'Шоколадница', N'Цветной Бульвар', N'8-985-779-74-39')
+SET IDENTITY_INSERT [dbo].[Cafes] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Orders] ON 
+
+INSERT [dbo].[Orders] ([Order_Id], [Cafe_Id], [User_Id], [Product_Id], [Quantity], [Order_Date], [Status]) VALUES (54, 3, 14, 3, 2, CAST(N'2026-10-01T10:15:00.000' AS DateTime), N'Завершен')
+INSERT [dbo].[Orders] ([Order_Id], [Cafe_Id], [User_Id], [Product_Id], [Quantity], [Order_Date], [Status]) VALUES (56, 3, 16, 1, 1, CAST(N'2026-10-01T10:15:00.000' AS DateTime), N'Завершен')
+INSERT [dbo].[Orders] ([Order_Id], [Cafe_Id], [User_Id], [Product_Id], [Quantity], [Order_Date], [Status]) VALUES (58, 4, 17, 4, 3, CAST(N'2026-10-10T18:45:00.000' AS DateTime), N'Завершен')
+INSERT [dbo].[Orders] ([Order_Id], [Cafe_Id], [User_Id], [Product_Id], [Quantity], [Order_Date], [Status]) VALUES (59, 3, 14, 6, 2, CAST(N'2026-10-12T12:00:00.000' AS DateTime), N'Завершен')
+INSERT [dbo].[Orders] ([Order_Id], [Cafe_Id], [User_Id], [Product_Id], [Quantity], [Order_Date], [Status]) VALUES (60, 5, 16, 4, 5, CAST(N'2026-10-15T16:20:00.000' AS DateTime), N'Отменен')
+INSERT [dbo].[Orders] ([Order_Id], [Cafe_Id], [User_Id], [Product_Id], [Quantity], [Order_Date], [Status]) VALUES (61, 5, 17, 2, 4, CAST(N'2026-10-05T14:30:00.000' AS DateTime), N'Завершен')
+INSERT [dbo].[Orders] ([Order_Id], [Cafe_Id], [User_Id], [Product_Id], [Quantity], [Order_Date], [Status]) VALUES (64, 3, 17, 3, 8, CAST(N'2026-10-15T16:25:00.000' AS DateTime), N'Завершен')
+SET IDENTITY_INSERT [dbo].[Orders] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Products] ON 
+
+INSERT [dbo].[Products] ([Product_Id], [Name], [Cost], [StockQuantity]) VALUES (1, N'Эспрессо', CAST(200.00 AS Decimal(10, 2)), 500)
+INSERT [dbo].[Products] ([Product_Id], [Name], [Cost], [StockQuantity]) VALUES (2, N'Капучино', CAST(250.00 AS Decimal(10, 2)), 300)
+INSERT [dbo].[Products] ([Product_Id], [Name], [Cost], [StockQuantity]) VALUES (3, N'Торт Москва', CAST(400.00 AS Decimal(10, 2)), 20)
+INSERT [dbo].[Products] ([Product_Id], [Name], [Cost], [StockQuantity]) VALUES (4, N'Круасан с малиной', CAST(300.00 AS Decimal(10, 2)), 25)
+INSERT [dbo].[Products] ([Product_Id], [Name], [Cost], [StockQuantity]) VALUES (6, N'Раф', CAST(400.00 AS Decimal(10, 2)), 0)
+SET IDENTITY_INSERT [dbo].[Products] OFF
+GO
+SET IDENTITY_INSERT [dbo].[User_Roles] ON 
+
+INSERT [dbo].[User_Roles] ([Role_Id], [Role_Name]) VALUES (1, N'Admin')
+INSERT [dbo].[User_Roles] ([Role_Id], [Role_Name]) VALUES (2, N'User')
+SET IDENTITY_INSERT [dbo].[User_Roles] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON 
+
+INSERT [dbo].[Users] ([User_Id], [Login], [Password], [Role_Id], [FIO], [Photo]) VALUES (14, N'bos', N'26EA49524298E51AE58C6293FED5FF0A36CFDE56', 1, N'Номинальный Номинал Номиналович', NULL)
+INSERT [dbo].[Users] ([User_Id], [Login], [Password], [Role_Id], [FIO], [Photo]) VALUES (16, N'test', N'26EA49524298E51AE58C6293FED5FF0A36CFDE56', 2, N'Тестовый Тест Тестович', NULL)
+INSERT [dbo].[Users] ([User_Id], [Login], [Password], [Role_Id], [FIO], [Photo]) VALUES (17, N'test2', N'7C4A8D09CA3762AF61E59520943DC26494F8941B', 2, N'Тестовый Тест Тестович2', NULL)
+INSERT [dbo].[Users] ([User_Id], [Login], [Password], [Role_Id], [FIO], [Photo]) VALUES (18, N'test3', N'FC6CEFCAE1F11CDECF4473F7BE53EF3CB8732A89', 2, N'Teстовый Тест Тестович3', NULL)
+INSERT [dbo].[Users] ([User_Id], [Login], [Password], [Role_Id], [FIO], [Photo]) VALUES (19, N'admin', N'FECBF968AF9AC390399DEEF28833B810A394038E', 1, N'Админ Админович', NULL)
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+SET ANSI_PADDING ON
+GO
+/****** Объект:  Index [unique_login_key]    Дата создания скрипта: 05.12.2026 0:01:46 ******/ 
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [unique_login_key] UNIQUE NONCLUSTERED 
+(
+	[Login] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_CoffeShops] FOREIGN KEY([Cafe_Id])
+REFERENCES [dbo].[Cafes] ([Cafe_Id])
+ON UPDATE CASCADE
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_CoffeShops]
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Products] FOREIGN KEY([Product_Id])
+REFERENCES [dbo].[Products] ([Product_Id])
+ON UPDATE CASCADE
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Products]
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Users] FOREIGN KEY([User_Id])
+REFERENCES [dbo].[Users] ([User_Id])
+ON UPDATE CASCADE
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Users]
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_User_Roles] FOREIGN KEY([Role_Id])
+REFERENCES [dbo].[User_Roles] ([Role_Id])
+ON UPDATE CASCADE
+GO
+ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_User_Roles]
+GO
+USE [master]
+GO
+ALTER DATABASE [DB_Kuznetsov_coffeeShop] SET  READ_WRITE 
+GO
+Кстати у меня еще проблема с SQL: он очень долго грузит информацию, например этот скрипт формировался минут 15, в обозревателе таблицы БД тоже открываются ооочень долго, надо решить эту проблему. 
+Еще нужно будет придумать что делать с Git репозиторием. он у меня уже создан для этого приложения, но теперь мне нужно сделать курсовую работу на основе этого приложения, так что нужно чтобы на гите осталось и старая работа и новая. возможно создать ветку или создать другой репозиторий на основе старого... не знаю как лучше. вот ссылка https://github.com/mu4a-Kirill/ISIP223_Kuznetsov_coffeeShop
+Прямо сейчас мне нужно сделать только БД и WPF согласно заданиям, отчет, презентацию это потом. В текущем решение есть недочеты например отсутствие картинок, возможность редактировать уже закрытые столы, ошибка компиляции при работе с календарем и возможно еще какие то. Мне нужно чтобы ты разделил выполнение задания на этапы, на которые будешь присылать мне пошаговый план действий(что нажать, что вставить, как проверить), если у меня все получится, я напишу идем дальше и ты высылаешь следующий этап. 

@@ -12,18 +12,17 @@ namespace ISIP223_Kuznetsov_coffeeShop
     using System;
     using System.Collections.Generic;
     
-    public partial class User_Roles
+    public partial class Supplies
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public User_Roles()
-        {
-            this.Users = new HashSet<Users>();
-        }
+        public int SupplyId { get; set; }
+        public int SupplierId { get; set; }
+        public int CafeId { get; set; }
+        public int ProductId { get; set; }
+        public int Quantity { get; set; }
+        public System.DateTime SupplyDate { get; set; }
     
-        public int Role_Id { get; set; }
-        public string Role_Name { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Users> Users { get; set; }
+        public virtual Cafes Cafes { get; set; }
+        public virtual Products Products { get; set; }
+        public virtual Suppliers Suppliers { get; set; }
     }
 }

@@ -1,0 +1,32 @@
+pageType: content
+elements:
+  - elementId: Рисунок 4
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: fill
+  - elementId: Текст 1
+    elementType: text
+    bounds: [50.8, 52.5, 642.5, 49.1]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 48.6px; margin-top: 10px;">Заключение</p>
+      align:
+        - left
+        - top
+      style: $text2
+  - elementId: Текстовое поле 2
+    elementType: text
+    bounds: [60.4, 133.5, 815.4, 329.6]
+    content:
+      text: |-
+        <p style="margin-left: 0px;">Цель достигнута: Разработана реляционная БД (18 таблиц) и WPF-приложение для службы доставки.</p><p style="margin-left: 0px;">Задачи выполнены:</p><p style="line-height: 24px; margin-left: 0px;"><span style="color: #F9FAFB; font-size: 1px; font-family: quote-cjk-patch;"> </span></p><p style="margin-left: 0px;">Проведен анализ предметной области.</p><p style="line-height: 24px; margin-left: 0px;"><span style="color: #F9FAFB; font-size: 1px; font-family: quote-cjk-patch;"> </span></p><p style="margin-left: 0px;">Спроектирована инфологическая и даталогическая модели.</p><p style="line-height: 24px; margin-left: 0px;"><span style="color: #F9FAFB; font-size: 1px; font-family: quote-cjk-patch;"> </span></p><p style="margin-left: 0px;">Реализованы CRUD-операции и авторизация.</p><p style="line-height: 24px; margin-left: 0px;"><span style="color: #F9FAFB; font-size: 1px; font-family: quote-cjk-patch;"> </span></p><p style="margin-left: 0px;">Проведено тестирование.</p><p style="margin-left: 0px;">Планы по развитию:</p><p style="line-height: 24px; margin-left: 0px;"><span style="color: #F9FAFB; font-size: 1px; font-family: quote-cjk-patch;"> </span></p><p style="margin-left: 0px;">Добавление ролей (Зритель, Участник, Организатор, Судья, ) с разграничением прав.</p><p style="line-height: 24px; margin-left: 0px;"><span style="color: #F9FAFB; font-size: 1px; font-family: quote-cjk-patch;"> </span></p><p style="margin-left: 0px;">Создание корзины покупок.</p><p style="line-height: 24px; margin-left: 0px;"><span style="color: #F9FAFB; font-size: 1px; font-family: quote-cjk-patch;"> </span></p><p style="margin-left: 0px;">Экспорт отчетов в Word/PDF/Excel.</p>
+      color: "#F9FAFB"
+      fontSize: 16
+      bold: false
+      italic: false
+      fontFamily: quote-cjk-patch
+      wrap: true

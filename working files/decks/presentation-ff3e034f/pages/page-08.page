@@ -1,0 +1,35 @@
+pageType: content
+elements:
+  - elementId: panel
+    elementType: shape
+    bounds: [671.5, 0, 288.5, 540]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 580, 32]
+    content:
+      style: $text1
+      text: Заказы, поставки и администрирование
+      align: [left, top]
+  - elementId: body
+    elementType: text
+    bounds: [57.7, 120, 590, 390]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Менеджер:</strong></p>
+        <p style="text-align:left">– просмотр заказов всех кофеен: поиск по составу и сотруднику, фильтр по статусу, сортировка по дате;</p>
+        <p style="text-align:left">– ведение поставок: добавление, изменение, удаление.</p>
+        <p style="text-align:left"><strong>Администратор:</strong></p>
+        <p style="text-align:left">– CRUD по всем справочникам и учётным записям.</p>
+        <p style="text-align:left"><strong>Защита данных:</strong></p>
+        <p style="text-align:left">– закрытые заказы нельзя изменять и удалять;</p>
+        <p style="text-align:left">– товар из истории заказов не удаляется;</p>
+        <p style="text-align:left">– администратор не может удалить себя или чужого администратора.</p>
+      align: [left, top]

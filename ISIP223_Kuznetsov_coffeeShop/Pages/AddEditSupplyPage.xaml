@@ -1,0 +1,36 @@
+<Page x:Class="ISIP223_Kuznetsov_coffeeShop.Pages.AddEditSupplyPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ISIP223_Kuznetsov_coffeeShop.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Поставка">
+    <Grid Width="300" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel>
+            <TextBlock x:Name="TbTitle" Text="Поставка" FontSize="20" HorizontalAlignment="Center" Margin="10"/>
+
+            <Label Content="Поставщик"/>
+            <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="SupplierId"
+                      Height="30" VerticalContentAlignment="Center" ToolTip="Выберите поставщика"/>
+
+            <Label Content="Кофейня"/>
+            <ComboBox x:Name="CmbCafe" DisplayMemberPath="Name" SelectedValuePath="CafeId"
+                      Height="30" VerticalContentAlignment="Center" ToolTip="Выберите кофейню"/>
+
+            <Label Content="Товар"/>
+            <ComboBox x:Name="CmbProduct" DisplayMemberPath="Name" SelectedValuePath="ProductId"
+                      Height="30" VerticalContentAlignment="Center" ToolTip="Выберите товар"/>
+
+            <Label Content="Количество"/>
+            <TextBox x:Name="TbQuantity" ToolTip="Введите целое число больше 0"/>
+
+            <Label Content="Дата поставки"/>
+            <DatePicker x:Name="DpSupplyDate" Height="30" VerticalContentAlignment="Center"/>
+
+            <Button Content="Сохранить" Click="BtnSave_Click" Width="150" Margin="0,20,0,10"/>
+            <Button Content="Отмена" Click="BtnCancel_Click" Width="150"/>
+        </StackPanel>
+    </Grid>
+</Page>

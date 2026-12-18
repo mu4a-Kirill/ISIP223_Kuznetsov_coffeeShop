@@ -1,0 +1,37 @@
+pageType: content
+elements:
+  - elementId: Рисунок 5
+    elementType: image
+    bounds: [745.8, 39.6, 161, 51.3]
+    cropShape:
+      shapeName: rect
+    src: media/image-2.png
+    fit:
+      mode: fill
+  - elementId: Текст 1
+    elementType: text
+    bounds: [51.7, 42.5, 413.3, 28.7]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 30px; margin-top: 10px;">Модель БД </p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text1
+  - elementId: Текстовое поле 2
+    elementType: text
+    bounds: [42.7, 446, 602.2, 21.8]
+    content:
+      text: |-
+        <p>Схема базы данных SportIvent (18 таблиц, 22 внешних ключей).</p>
+      color: $dk1
+      wrap: true
+  - elementId: Рисунок 5-2
+    elementType: image
+    bounds: [115.7, 95.6, 616.6, 348.9]
+    cropShape:
+      shapeName: rect
+    src: media/image-5.png
+    fit:
+      mode: fill

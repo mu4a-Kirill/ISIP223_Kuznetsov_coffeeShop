@@ -15,10 +15,16 @@ using System.Windows.Shapes;
 
 namespace ISIP223_Kuznetsov_coffeeShop.Pages
 {
+    /// <summary>
+    /// Добавление/редактирование кофейни (администратор).
+    /// </summary>
     public partial class AddEditCafePage : Page
     {
+        /// <summary>Редактируемая кофейня (новая — с CafeId = 0).</summary>
         private Cafes _currentCafe;
 
+        /// <summary>Заполняет поля при редактировании либо готовит новую запись.</summary>
+        /// <param name="cafe">Кофейня для редактирования; null — создание новой.</param>
         public AddEditCafePage(Cafes cafe)
         {
             InitializeComponent();
@@ -38,6 +44,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
             }
         }
 
+        /// <summary>Валидация полей и сохранение кофейни в базу.</summary>
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(TbName.Text) || string.IsNullOrWhiteSpace(TbAddress.Text) || string.IsNullOrWhiteSpace(TbPhone.Text))
@@ -52,12 +59,17 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
                 _currentCafe.Address = TbAddress.Text.Trim();
                 _currentCafe.Phone = TbPhone.Text.Trim();
 
-                if (_currentCafe.Cafe_Id == 0)
+                if (_currentCafe.CafeId == 0)
                     db.Cafes.Add(_currentCafe);
                 else
                 {
-                    db.Cafes.Attach(_currentCafe);
-                    db.Entry(_currentCafe).State = System.Data.Entity.EntityState.Modified;
+                    var cafeInDb = db.Cafes.Find(_currentCafe.CafeId);
+                    if (cafeInDb != null)
+                    {
+                        cafeInDb.Name = _currentCafe.Name;
+                        cafeInDb.Address = _currentCafe.Address;
+                        cafeInDb.Phone = _currentCafe.Phone;
+                    }
                 }
 
                 try
@@ -73,6 +85,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
             }
         }
 
+        /// <summary>Возврат к списку без сохранения.</summary>
         private void BtnCancel_Click(object sender, RoutedEventArgs e) => NavigationService.GoBack();
     }
 }

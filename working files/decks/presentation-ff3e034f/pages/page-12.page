@@ -1,0 +1,17 @@
+pageType: final
+background:
+  type: solid
+  color: "$panel"
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo.png
+    fit: {mode: fill}
+  - elementId: thanks
+    elementType: text
+    bounds: [128.3, 245.2, 703.4, 60]
+    content:
+      style: $text2
+      text: Спасибо за внимание!
+      align: [center, top]

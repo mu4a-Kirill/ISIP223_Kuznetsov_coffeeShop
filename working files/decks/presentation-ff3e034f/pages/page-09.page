@@ -1,0 +1,46 @@
+pageType: content
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo-teal.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 640, 32]
+    content:
+      style: $text1
+      text: Отчётность администратора
+      align: [left, top]
+  - elementId: body
+    elementType: text
+    bounds: [57.7, 115, 400, 380]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left"><strong>Шесть видов отчётов:</strong></p>
+        <p style="text-align:left">– выручка по кофейням;</p>
+        <p style="text-align:left">– топ продаваемых товаров;</p>
+        <p style="text-align:left">– заказы по статусам;</p>
+        <p style="text-align:left">– выручка по месяцам;</p>
+        <p style="text-align:left">– заказы по сотрудникам;</p>
+        <p style="text-align:left">– средний чек по кофейням.</p>
+        <p style="text-align:left">Сводка: итог, среднее, лидер. Экспорт в .docx, .pdf, .xlsx.</p>
+      align: [left, top]
+  - elementId: chart
+    elementType: chart
+    bounds: [470, 120, 450, 360]
+    data:
+      cols: [Кофейня, Выручка]
+      rows:
+        - [Воздвиженка, 5000]
+        - [Охотный ряд, 1880]
+        - [Цветной б-р, 3250]
+    series:
+      - type: bar
+        encode: {x: Кофейня, y: Выручка}
+        name: Выручка (руб.)
+        fill: "$panel"
+        dataLabels: {show: true, content: value, numberFormat: "#,##0"}
+    title: {text: "Выручка по кофейням, руб."}
+    legend: false

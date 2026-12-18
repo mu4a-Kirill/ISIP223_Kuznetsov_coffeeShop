@@ -10,10 +10,18 @@
 namespace ISIP223_Kuznetsov_coffeeShop
 {
     using System;
+    using System.Collections.Generic;
     
-    public partial class sp_helpdiagramdefinition_Result
+    public partial class Employees
     {
-        public Nullable<int> version { get; set; }
-        public byte[] definition { get; set; }
+        public int EmployeeId { get; set; }
+        public string FullName { get; set; }
+        public int PositionId { get; set; }
+        public int CafeId { get; set; }
+        public System.DateTime HireDate { get; set; }
+        public decimal Salary { get; set; }
+    
+        public virtual Cafes Cafes { get; set; }
+        public virtual Positions Positions { get; set; }
     }
 }

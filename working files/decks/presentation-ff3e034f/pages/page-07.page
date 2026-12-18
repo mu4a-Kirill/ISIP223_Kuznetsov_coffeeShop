@@ -1,0 +1,69 @@
+pageType: content
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo-teal.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 640, 32]
+    content:
+      style: $text1
+      text: "Интерфейс: витрина и оформление заказа"
+      align: [left, top]
+  - elementId: body
+    elementType: text
+    bounds: [57.7, 105, 850, 68]
+    content:
+      style: $body
+      fontSize: 14
+      lineHeightPx: 20
+      marginTop: 6
+      text: |-
+        <p style="text-align:left"><strong>Витрина:</strong> уникальные фотографии, цены и остатки; поиск, фильтры и сортировка.</p>
+        <p style="text-align:left"><strong>Заказ:</strong> выбор кофейни и позиций, расчёт суммы и проверка остатков перед оформлением.</p>
+      align: [left, top]
+  - elementId: catalog-caption
+    elementType: text
+    bounds: [57.7, 180, 545, 22]
+    content:
+      text: Витрина меню сотрудника
+      color: $dk1
+      fontSize: 14
+      fontFamily: Calibri
+      bold: true
+      align: [center, middle]
+  - elementId: cart-caption
+    elementType: text
+    bounds: [635, 180, 220, 22]
+    content:
+      text: Оформление заказа
+      color: $dk1
+      fontSize: 14
+      fontFamily: Calibri
+      bold: true
+      align: [center, middle]
+  - elementId: catalog-image
+    elementType: image
+    bounds: [57.7, 208, 545, 288]
+    src: media/slide7-catalog.png
+    fit: {mode: contain}
+    border: {style: solid, width: 1, color: "$accent3"}
+    shadow: {blur: 6, color: "#00000022", offset: [0, 3]}
+  - elementId: cart-image
+    elementType: image
+    bounds: [635, 208, 220, 253]
+    src: media/slide7-cart.png
+    fit: {mode: contain}
+    border: {style: solid, width: 1, color: "$accent3"}
+    shadow: {blur: 6, color: "#00000022", offset: [0, 3]}
+  - elementId: status-note
+    elementType: text
+    bounds: [620, 470, 290, 35]
+    content:
+      text: "«Мои заказы»: Новый → В работе → Завершен"
+      color: $dk1
+      fontSize: 12
+      fontFamily: Calibri
+      align: [center, top]

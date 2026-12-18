@@ -17,7 +17,7 @@
             <TextBox x:Name="TbLogin"/>
 
             <Label Content="ФИО"/>
-            <TextBox x:Name="TbFIO"/>
+            <TextBox x:Name="TbFullName"/>
 
             <StackPanel x:Name="PanelPassword">
                 <Label x:Name="LblPassword" Content="Пароль"/>
@@ -25,7 +25,7 @@
             </StackPanel>
 
             <Label Content="Роль"/>
-            <ComboBox x:Name="CmbRole" Height="30" VerticalContentAlignment="Center" DisplayMemberPath="Role_Name" SelectedValuePath="Role_Id"/>
+            <ComboBox x:Name="CmbRole" Height="30" VerticalContentAlignment="Center" DisplayMemberPath="RoleName" SelectedValuePath="RoleId"/>
 
             <Button Content="Сохранить" Click="BtnSave_Click" Width="150" Margin="0,20,0,10"/>
             <Button Content="Отмена" Click="BtnCancel_Click" Width="150"/>

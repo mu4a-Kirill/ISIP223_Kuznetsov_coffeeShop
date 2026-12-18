@@ -1,0 +1,50 @@
+pageType: content
+elements:
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo-teal.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 640, 32]
+    content:
+      style: $text1
+      text: Модель базы данных
+      align: [left, top]
+  - elementId: table
+    elementType: table
+    bounds: [57.7, 110, 560, 240]
+    columnWidths: [0.3, 0.4, 0.3]
+    rowHeights: [0.16, 0.168, 0.168, 0.168, 0.168, 0.168]
+    style: $default
+    rows:
+      - - text: Блок
+        - text: Таблицы
+        - text: Назначение
+      - - text: Справочники
+        - text: Categories, Positions, OrderStatuses, UserRoles
+        - text: Единые наименования
+      - - text: Сеть и персонал
+        - text: Cafes, Employees, Users
+        - text: Точки, штат, аккаунты
+      - - text: Товары
+        - text: Products
+        - text: Цены, остатки, фото
+      - - text: Поставки
+        - text: Suppliers, Supplies
+        - text: Пополнение склада
+      - - text: Заказы
+        - text: Orders, OrderItems
+        - text: Продажи и их состав
+  - elementId: notes
+    elementType: text
+    bounds: [57.7, 370, 860, 150]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left">– 12 таблиц, 13 внешних ключей; отношения нормализованы до 3НФ.</p>
+        <p style="text-align:left">– OrderItems хранит цену на момент заказа – история продаж не зависит от каталога.</p>
+        <p style="text-align:left">– Users–Employees: опциональная связь 1:1 через фильтрованный уникальный индекс.</p>
+        <p style="text-align:left">– Каскадные связи; товар из истории заказов удалить нельзя (NO ACTION).</p>
+      align: [left, top]

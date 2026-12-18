@@ -16,13 +16,26 @@ using System.Windows.Shapes;
 namespace ISIP223_Kuznetsov_coffeeShop.Pages
 {
 
+    /// <summary>
+    /// Добавление/редактирование товара (администратор).
+    /// Проверки: название обязательно, цена и остаток — неотрицательные числа,
+    /// категория выбирается из справочника.
+    /// </summary>
     public partial class AddEditProductPage : Page
     {
+        /// <summary>Редактируемый товар (новый — с ProductId = 0).</summary>
         private Products _currentProduct;
 
+        /// <summary>Загружает категории и заполняет поля при редактировании.</summary>
+        /// <param name="product">Товар для редактирования; null — создание нового.</param>
         public AddEditProductPage(Products product)
         {
             InitializeComponent();
+
+            using (var db = new DB_Kuznetsov_coffeeShopEntities())
+            {
+                CmbCategory.ItemsSource = db.Categories.ToList();
+            }
 
             if (product != null)
             {
@@ -30,6 +43,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
                 TbTitle.Text = "Редактирование товара";
 
                 TbName.Text = product.Name;
+                CmbCategory.SelectedValue = product.CategoryId;
                 TbCost.Text = product.Cost.ToString();
                 TbStock.Text = product.StockQuantity.ToString();
             }
@@ -40,6 +54,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
             }
         }
 
+        /// <summary>Валидация полей и сохранение товара в базу.</summary>
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(TbName.Text))
@@ -60,20 +75,33 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
                 return;
             }
 
+            if (CmbCategory.SelectedValue == null)
+            {
+                MessageBox.Show("Выберите категорию товара!", "Ошибка");
+                return;
+            }
+
             using (var db = new DB_Kuznetsov_coffeeShopEntities())
             {
                 _currentProduct.Name = TbName.Text.Trim();
+                _currentProduct.CategoryId = (int)CmbCategory.SelectedValue;
                 _currentProduct.Cost = cost;
                 _currentProduct.StockQuantity = stock;
 
-                if (_currentProduct.Product_Id == 0) 
+                if (_currentProduct.ProductId == 0) 
                 {
                     db.Products.Add(_currentProduct);
                 }
-                else 
+                else
                 {
-                    db.Products.Attach(_currentProduct);
-                    db.Entry(_currentProduct).State = System.Data.Entity.EntityState.Modified;
+                    var inDb = db.Products.Find(_currentProduct.ProductId);
+                    if (inDb != null)
+                    {
+                        inDb.Name = _currentProduct.Name;
+                        inDb.CategoryId = _currentProduct.CategoryId;
+                        inDb.Cost = _currentProduct.Cost;
+                        inDb.StockQuantity = _currentProduct.StockQuantity;
+                    }
                 }
 
                 try
@@ -89,6 +117,7 @@ namespace ISIP223_Kuznetsov_coffeeShop.Pages
             }
         }
 
+        /// <summary>Возврат к списку без сохранения.</summary>
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.GoBack();

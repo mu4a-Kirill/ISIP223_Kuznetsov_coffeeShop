@@ -1,0 +1,59 @@
+version: v2
+title: Проектирование и разработка базы данных для системы управления сетью кофеен
+theme:
+  colors:
+    dk1: "#083542"
+    lt1: "#FFFFFF"
+    panel: "#006B80"
+    accent1: "#246568"
+    accent3: "#0098AE"
+  textStyles:
+    text1:
+      color: $dk1
+      fontSize: 22
+      fontFamily: Calibri Light
+      bold: true
+      lineHeightPx: 30
+      marginTop: 10
+    text2:
+      color: $lt1
+      fontSize: 43
+      fontFamily: Calibri Light
+      bold: true
+      lineHeightPx: 48.6
+      marginTop: 10
+    body:
+      color: $dk1
+      fontSize: 16
+      fontFamily: Calibri
+      lineHeightPx: 19
+      marginTop: 10
+  tableStyles:
+    default:
+      firstRowStyle:
+        fill: {type: solid, color: "$panel"}
+        color: "#FFFFFF"
+        bold: true
+        fontSize: 15
+      cellStyle:
+        fontSize: 14
+        color: "$dk1"
+        fontFamily: Calibri
+        align: [left, middle]
+      bodyStyles:
+        - {fill: {type: solid, color: "#EAF3F4"}}
+        - {fill: {type: solid, color: "#FFFFFF"}}
+size: [960, 540]
+pages:
+  - pages/page-01.page
+  - pages/page-02.page
+  - pages/page-03.page
+  - pages/page-04.page
+  - pages/page-05.page
+  - pages/page-06.page
+  - pages/page-07.page
+  - pages/page-08.page
+  - pages/page-09.page
+  - pages/page-10.page
+  - pages/page-11.page
+  - pages/page-12.page

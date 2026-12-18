@@ -1,0 +1,62 @@
+pageType: content
+elements:
+  - elementId: Рисунок 3
+    elementType: image
+    bounds: [745.8, 39.6, 161, 51.3]
+    cropShape:
+      shapeName: rect
+    src: media/image-2.png
+    fit:
+      mode: fill
+  - elementId: Текст 1
+    elementType: text
+    bounds: [50.6, 44.5, 448.3, 24]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 0.9; margin-top: 10px;">Предметная область и бизнес-процесс</p>
+      color: $dk1
+      fontSize: 22
+      bold: true
+      italic: false
+      fontFamily: Calibri Light
+      lineHeight: 0.9
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top
+  - elementId: Текст 3
+    elementType: text
+    bounds: [60.5, 129.8, 691.6, 62.5]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 26px; margin-top: 10px;">Роли: Зритель, Участник, Организатор, Судья, Администратор. </p><p style="text-align: left; line-height: 26px; margin-top: 10px;">Сущности: Билет, Мероприятие, Команда.</p>
+      color: $lt1
+      fontSize: 20
+      bold: false
+      italic: false
+      fontFamily: Calibri, Open Sans
+      lineHeightPx: 26
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top
+  - elementId: Текст 3-2
+    elementType: text
+    bounds: [43.5, 206.5, 725.7, 76.4]
+    content:
+      text: |-
+        <p style="text-align: left; line-height: 26px; margin-top: 10px; margin-left: 0px;">Создание мероприятия → Назначение игроков → Назначение судьи → Покупка билета → Завершение мероприятия.</p>
+      color: $lt1
+      fontSize: 20
+      bold: false
+      italic: false
+      fontFamily: Calibri, Open Sans
+      backgroundColor: "#006B80"
+      lineHeightPx: 26
+      marginTop: 10
+      wrap: true
+      align:
+        - left
+        - top

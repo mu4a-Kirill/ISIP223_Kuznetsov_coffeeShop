@@ -4,17 +4,32 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="c6e75f0608d84368ba0570006b59b5ef" Name="Diagram1" ZoomLevel="91">
-        <EntityTypeShape EntityType="CoffeeShopModel.Cafes" Width="1.5" PointX="0.75" PointY="4.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="CoffeeShopModel.Orders" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="CoffeeShopModel.Products" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="CoffeeShopModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="CoffeeShopModel.User_Roles" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="CoffeeShopModel.Users" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
-        <AssociationConnector Association="CoffeeShopModel.FK_Orders_CoffeShops" ManuallyRouted="false" />
-        <AssociationConnector Association="CoffeeShopModel.FK_Orders_Products" ManuallyRouted="false" />
-        <AssociationConnector Association="CoffeeShopModel.FK_Orders_Users" ManuallyRouted="false" />
-        <AssociationConnector Association="CoffeeShopModel.FK_Users_User_Roles" ManuallyRouted="false" />
+      <Diagram DiagramId="0fcd4829efba49b39c5f9ac7cb0c6348" Name="Diagram1">
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Cafes" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Categories" Width="1.5" PointX="1.5" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Employees" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.OrderItems" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Orders" Width="1.5" PointX="6" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.OrderStatuses" Width="1.5" PointX="3.75" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Positions" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Products" Width="1.5" PointX="0.75" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Suppliers" Width="1.5" PointX="0.75" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Supplies" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.UserRoles" Width="1.5" PointX="1.5" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_Kuznetsov_coffeeShopModel.Users" Width="1.5" PointX="3.75" PointY="17.875" IsExpanded="true" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Employees_Cafes" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Orders_Cafes" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Supplies_Cafes" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Employees_Positions" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Orders_Statuses" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Supplies_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Supplies_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_Kuznetsov_coffeeShopModel.FK_Users_UserRoles" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

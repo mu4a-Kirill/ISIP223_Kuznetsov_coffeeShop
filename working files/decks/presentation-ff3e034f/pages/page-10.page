@@ -1,0 +1,30 @@
+pageType: content
+elements:
+  - elementId: panel
+    elementType: shape
+    bounds: [671.5, 0, 288.5, 540]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+  - elementId: logo
+    elementType: image
+    bounds: [744.8, 40, 163, 50.9]
+    src: media/logo.png
+    fit: {mode: fill}
+  - elementId: title
+    elementType: text
+    bounds: [73.2, 51.9, 580, 32]
+    content:
+      style: $text1
+      text: Смена тем и удобство интерфейса
+      align: [left, top]
+  - elementId: body
+    elementType: text
+    bounds: [57.7, 120, 590, 380]
+    content:
+      style: $body
+      text: |-
+        <p style="text-align:left">– Переключение светлой и тёмной темы без перезапуска приложения; выбор сохраняется в настройках и учётной записи.</p>
+        <p style="text-align:left">– Фирменная палитра: #0198AF, #233E76, #256569, #F3F3F3, акцент #DD4B42; шрифт Open Sans.</p>
+        <p style="text-align:left">– Тёмная тема проработана для всех элементов: таблицы, календарь, списки, всплывающие подсказки.</p>
+        <p style="text-align:left">– Валидация полей и понятные сообщения об ошибках; некорректные действия блокируются заранее, а не приводят к сбоям.</p>
+      align: [left, top]

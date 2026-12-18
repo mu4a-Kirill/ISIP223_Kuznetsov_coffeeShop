@@ -1,0 +1,38 @@
+<Window x:Class="ISIP223_Kuznetsov_coffeeShop.Pages.OrderDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оформление заказа" Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <TextBlock Text="Оформление заказа" FontSize="18" FontWeight="Bold"
+                   TextAlignment="Center" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Кофейня:"/>
+        <ComboBox x:Name="CmbCafe" DisplayMemberPath="Name" SelectedValuePath="CafeId"
+                  Height="30" VerticalContentAlignment="Center" Margin="0,5"/>
+
+        <TextBlock Text="Добавить товар:" Margin="0,10,0,0"/>
+        <Grid Margin="0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="70"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="CmbProduct" Grid.Column="0" DisplayMemberPath="Name"
+                      Height="30" VerticalContentAlignment="Center"/>
+            <TextBox x:Name="TbQuantity" Grid.Column="1" Text="1" Margin="5,0" ToolTip="Целое число от 1"/>
+            <Button x:Name="BtnAddItem" Content="+" Grid.Column="2" Click="BtnAddItem_Click"
+                    Width="40" MinWidth="40" Margin="0" ToolTip="Добавить позицию в заказ"/>
+        </Grid>
+
+        <ListBox x:Name="LbCart" Height="130" Margin="0,5"/>
+        <Button Content="Убрать позицию" Click="BtnRemoveItem_Click" Width="140" Margin="0,5" HorizontalAlignment="Left"/>
+
+        <TextBlock x:Name="TbTotal" FontSize="16" FontWeight="Bold" Margin="0,10" TextAlignment="Center"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Оформить" Click="BtnOk_Click" Width="110" Margin="5"/>
+            <Button Content="Отмена" Click="BtnCancel_Click" Width="110" Margin="5"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
